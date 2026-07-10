@@ -7,6 +7,7 @@ import com.example.qr_order.repository.CategoryRepo;
 import com.example.qr_order.repository.UserRepo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -16,16 +17,25 @@ public class DataInitializer implements CommandLineRunner {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
     private final CategoryRepo categoryRepo;
+    private final JdbcTemplate jdbcTemplate;
 
     public DataInitializer(UserRepo userRepo,
-            PasswordEncoder passwordEncoder, CategoryRepo categoryRepo) {
+            PasswordEncoder passwordEncoder, CategoryRepo categoryRepo, JdbcTemplate jdbcTemplate) {
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
         this.categoryRepo = categoryRepo;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
     public void run(String... args) {
+        try {
+            jdbcTemplate.execute("ALTER TABLE product MODIFY COLUMN image_url LONGTEXT;");
+            jdbcTemplate.execute("ALTER TABLE promotion MODIFY COLUMN promotion_image LONGTEXT;");
+        } catch (Exception e) {
+            // Safe ignore nếu bảng chưa tạo hoặc DB khác MySQL
+        }
+
         seedUserIfNotExists("owner", "Admin", Role.OWNER, "Admin@123");
         seedUserIfNotExists("cashier", "Cashier", Role.CASHIER, "Cashier@123");
         seedUserIfNotExists("server", "Server", Role.SERVER, "Server@123");

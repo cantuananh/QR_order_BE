@@ -28,7 +28,7 @@ public class Promotion extends BaseAuditEntity {
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "promotion_image")
+    @Column(name = "promotion_image", columnDefinition = "LONGTEXT")
     private String promotionImage;
 
     @Enumerated(EnumType.STRING)

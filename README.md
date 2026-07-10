@@ -10,7 +10,7 @@ Tài liệu này cung cấp **hướng dẫn cài đặt chi tiết từng bư�
 * **Quản lý Build:** Gradle (sử dụng Gradle Wrapper `gradlew` kèm theo dự án).
 * **Cơ sở dữ liệu:** MySQL 8.x (`com.mysql:mysql-connector-j`).
 * **Bảo mật & Xác thực:** JSON Web Token (JJWT `0.11.5`).
-* **Lưu trữ hình ảnh:** Cloudflare R2 / AWS S3 SDK (`software.amazon.awssdk:s3:2.29.0`) & Thumbnailator (`0.4.20`).
+* **Lưu trữ hình ảnh:** Trực tiếp trong Database MySQL dưới dạng Base64 tối ưu dung lượng (nén qua `Thumbnailator`), giúp chạy 100% offline không cần tài khoản R2/S3.
 * **Cổng thanh toán QR:** PayOS (`vn.payos:payos-java:2.0.1`).
 
 ---
@@ -80,14 +80,10 @@ app.jwt.secret=ENJxn4sBLH4hdSxMaqEHDoxgk0nHApw3E2+68GGkB96lsd9Zfs9GOTFBTZpPbtuWR
 app.jwt.expiration=86400000
 
 # ===================================================================
-# 4. CLOUDFLARE R2 CONFIGURATION (Lưu trữ hình ảnh)
+# 4. IMAGE STORAGE CONFIGURATION (Lưu trực tiếp trong Database MySQL)
 # ===================================================================
-# Điền thông tin API từ tài khoản Cloudflare R2 của bạn
-cloudflare.r2.account-id=YOUR_CLOUDFLARE_R2_ACCOUNT_ID
-cloudflare.r2.access-key=YOUR_CLOUDFLARE_R2_ACCESS_KEY
-cloudflare.r2.secret-key=YOUR_CLOUDFLARE_R2_SECRET_KEY
-cloudflare.r2.bucket-name=YOUR_CLOUDFLARE_R2_BUCKET_NAME
-cloudflare.r2.public-domain=https://YOUR_R2_PUBLIC_DOMAIN
+# Hệ thống đã được tối ưu chuyển sang lưu trữ hình ảnh dạng Base64 trực tiếp vào CSDL.
+# Bạn KHÔNG cần phải cấu hình Cloudflare R2 hay AWS S3 nữa, giúp chạy offline 100%!
 
 # ===================================================================
 # 5. PAYOS CONFIGURATION (Cổng thanh toán QR)

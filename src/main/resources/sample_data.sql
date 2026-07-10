@@ -6,6 +6,10 @@
 
 SET FOREIGN_KEY_CHECKS = 0;
 
+-- Mở rộng kích thước cột để lưu ảnh dạng Base64 (phòng trường hợp DB đang để VARCHAR 255)
+ALTER TABLE product MODIFY COLUMN image_url LONGTEXT;
+ALTER TABLE promotion MODIFY COLUMN promotion_image LONGTEXT;
+
 -- Xóa dữ liệu cũ (nếu muốn reset sạch sẽ)
 TRUNCATE TABLE order_detail;
 TRUNCATE TABLE orders;
@@ -22,26 +26,26 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- 1. BẢNG USERS (20 Nhân viên & Quản lý với tên tiếng Việt, mật khẩu đã mã hóa BCrypt)
 -- =========================================================================================
 INSERT INTO users (user_id, user_name, password_hash, full_name, role, is_active, is_first_login, created_at, updated_at) VALUES
-(1, 'owner_an', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Nguyễn Văn An (Chủ nhà hàng)', 'OWNER', 1, 0, NOW(), NOW()),
-(2, 'manager_mai', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Trần Thị Mai (Quản lý chung)', 'OWNER', 1, 0, NOW(), NOW()),
-(3, 'cashier_hung', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Phạm Quốc Hùng (Thu ngân ca sáng)', 'CASHIER', 1, 0, NOW(), NOW()),
-(4, 'cashier_lan', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Le Hoàng Lan (Thu ngân ca tối)', 'CASHIER', 1, 0, NOW(), NOW()),
-(5, 'chef_tuan', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Đinh Công Tuấn (Bếp trưởng BBQ)', 'CHEF', 1, 0, NOW(), NOW()),
-(6, 'chef_long', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Vũ Thành Long (Bếp phó Lẩu)', 'CHEF', 1, 0, NOW(), NOW()),
-(7, 'chef_thao', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Hoàng Thanh Thảo (Bếp món lạnh & Salad)', 'CHEF', 1, 0, NOW(), NOW()),
-(8, 'chef_duc', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Bùi Minh Đức (Bếp chiên xào)', 'CHEF', 1, 0, NOW(), NOW()),
-(9, 'server_linh', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Nguyễn Thùy Linh (Trưởng ca Phục vụ)', 'SERVER', 1, 0, NOW(), NOW()),
-(10, 'server_nam', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Trương Hải Nam (Phục vụ Tầng 1)', 'SERVER', 1, 0, NOW(), NOW()),
-(11, 'server_trang', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Đỗ Huyền Trang (Phục vụ Tầng 1)', 'SERVER', 1, 0, NOW(), NOW()),
-(12, 'server_khoa', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Lý Anh Khoa (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
-(13, 'server_vy', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Ngô Phương Vy (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
-(14, 'server_quang', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Phan Nhật Quang (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
-(15, 'server_huong', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Lương Thu Hương (Phục vụ Phòng VIP)', 'SERVER', 1, 0, NOW(), NOW()),
-(16, 'server_thang', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Hồ Quyết Thắng (Phục vụ Phòng VIP)', 'SERVER', 1, 0, NOW(), NOW()),
-(17, 'server_ngoc', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Dương Bảo Ngọc (Phục vụ Sân Vườn)', 'SERVER', 1, 0, NOW(), NOW()),
-(18, 'server_duy', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Mai Quốc Duy (Phục vụ Sân Vườn)', 'SERVER', 1, 0, NOW(), NOW()),
-(19, 'server_nhung', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Tạ Cẩm Nhung (Hỗ trợ quầy bar)', 'SERVER', 1, 0, NOW(), NOW()),
-(20, 'server_son', '$2a$10$X8O.U4gB5/bN.w1x2L/mE.8qL9v8k7j6h5g4f3e2d1c0b9a8z7y6', 'Cao Thanh Sơn (Chạy bàn tổng hợp)', 'SERVER', 1, 0, NOW(), NOW());
+(1, 'owner_an', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Nguyễn Văn An (Chủ nhà hàng)', 'OWNER', 1, 0, NOW(), NOW()),
+(2, 'manager_mai', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trần Thị Mai (Quản lý chung)', 'OWNER', 1, 0, NOW(), NOW()),
+(3, 'cashier_hung', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Phạm Quốc Hùng (Thu ngân ca sáng)', 'CASHIER', 1, 0, NOW(), NOW()),
+(4, 'cashier_lan', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Le Hoàng Lan (Thu ngân ca tối)', 'CASHIER', 1, 0, NOW(), NOW()),
+(5, 'chef_tuan', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Đinh Công Tuấn (Bếp trưởng BBQ)', 'CHEF', 1, 0, NOW(), NOW()),
+(6, 'chef_long', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Vũ Thành Long (Bếp phó Lẩu)', 'CHEF', 1, 0, NOW(), NOW()),
+(7, 'chef_thao', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Hoàng Thanh Thảo (Bếp món lạnh & Salad)', 'CHEF', 1, 0, NOW(), NOW()),
+(8, 'chef_duc', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Bùi Minh Đức (Bếp chiên xào)', 'CHEF', 1, 0, NOW(), NOW()),
+(9, 'server_linh', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Nguyễn Thùy Linh (Trưởng ca Phục vụ)', 'SERVER', 1, 0, NOW(), NOW()),
+(10, 'server_nam', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Trương Hải Nam (Phục vụ Tầng 1)', 'SERVER', 1, 0, NOW(), NOW()),
+(11, 'server_trang', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Đỗ Huyền Trang (Phục vụ Tầng 1)', 'SERVER', 1, 0, NOW(), NOW()),
+(12, 'server_khoa', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Lý Anh Khoa (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
+(13, 'server_vy', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Ngô Phương Vy (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
+(14, 'server_quang', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Phan Nhật Quang (Phục vụ Tầng 2)', 'SERVER', 1, 0, NOW(), NOW()),
+(15, 'server_huong', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Lương Thu Hương (Phục vụ Phòng VIP)', 'SERVER', 1, 0, NOW(), NOW()),
+(16, 'server_thang', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Hồ Quyết Thắng (Phục vụ Phòng VIP)', 'SERVER', 1, 0, NOW(), NOW()),
+(17, 'server_ngoc', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Dương Bảo Ngọc (Phục vụ Sân Vườn)', 'SERVER', 1, 0, NOW(), NOW()),
+(18, 'server_duy', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Mai Quốc Duy (Phục vụ Sân Vườn)', 'SERVER', 1, 0, NOW(), NOW()),
+(19, 'server_nhung', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Tạ Cẩm Nhung (Hỗ trợ quầy bar)', 'SERVER', 1, 0, NOW(), NOW()),
+(20, 'server_son', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Cao Thanh Sơn (Chạy bàn tổng hợp)', 'SERVER', 1, 0, NOW(), NOW());
 
 -- =========================================================================================
 -- 2. BẢNG CATEGORY (20 Danh mục thực đơn nhà hàng phong phú, chân thực)

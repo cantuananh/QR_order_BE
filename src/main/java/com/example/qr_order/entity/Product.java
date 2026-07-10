@@ -27,7 +27,7 @@ public class Product extends BaseAuditEntity{
     @Column(name = "product_description", length = 400)
     private String description;
 
-    @Column(name = "image_url")
+    @Column(name = "image_url", columnDefinition = "LONGTEXT")
     private String imageUrl;
 
     @Column(name = "is_deleted")
